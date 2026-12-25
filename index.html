@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="运动内容智能化管理与个性化推荐平台业务架构与建设蓝图">
+<title>运动内容智能化管理与个性化推荐平台</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#182235;--muted:#667085;--line:#e6eaf0;--brand:#3759d7;--soft:#edf1ff;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#172554,#334fc4);color:#fff;padding:52px max(22px,calc((100% - 1120px)/2)) 42px}
+header .eyebrow{opacity:.8;font-size:13px;letter-spacing:.12em}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}header p{max-width:760px;color:#e0e7ff}
+nav{position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5;display:flex;gap:8px;overflow:auto;padding:10px max(16px,calc((100% - 1120px)/2))}
+nav a{white-space:nowrap;text-decoration:none;color:#475467;padding:7px 11px;border-radius:8px;font-size:13px}nav a:hover{background:var(--soft);color:var(--brand)}
+main{max-width:1120px;margin:28px auto;padding:0 20px}.section{margin:34px 0;scroll-margin-top:70px}.section h2{font-size:24px;margin:0 0 8px}.lead{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 3px 12px #18223508}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--soft);color:var(--brand);font-weight:700;margin-right:8px}
+.flow{display:flex;gap:9px;align-items:stretch;overflow:auto;padding:4px 0 12px}.step{min-width:150px;flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.step b{display:block}.arrow{align-self:center;color:var(--brand);font-size:22px}
+.tag{display:inline-block;background:#f0f3f8;border:1px solid #e4e8ef;border-radius:20px;padding:3px 9px;margin:4px 4px 0 0;font-size:12px;color:#475467}
+.callout{border-left:4px solid var(--brand);background:var(--soft);padding:14px 17px;border-radius:0 10px 10px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f8f9fc;font-size:13px}td{font-size:14px}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:640px){header{padding-top:36px}main{padding:0 14px}.section h2{font-size:21px}.flow{flex-direction:column}.arrow{transform:rotate(90deg);align-self:center}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">BUSINESS ARCHITECTURE · VERSION 1.0 WORKING DRAFT</div><h1>运动内容智能化管理<br>与个性化推荐平台</h1><p>以课程为业务切入点，建立统一内容资产、标准标签、多模态 AI 理解、人工审核与个性化推荐闭环，逐步扩展至动作库和动作识别。</p></header>
+<nav><a href="#overview">总体架构</a><a href="#domains">七大业务域</a><a href="#course">课程流程</a><a href="#tagging">双通道打标</a><a href="#taxonomy">标签体系</a><a href="#recommend">智能推荐</a><a href="#roadmap">建设路线</a><a href="#decisions">关键决策</a></nav>
+<main>
+<section class="section" id="overview"><h2>01 · 总体业务架构</h2><p class="lead">以内容资产为核心，以标签标准为纽带，以 AI 理解和人工治理为质量保障，以用户反馈驱动推荐持续优化。</p><div class="grid">
+<div class="card"><h3>内容资产层</h3><p>课程、动作、视频、音频、图文及其版本、来源、版权和生命周期。</p></div><div class="card"><h3>智能理解层</h3><p>多模态解析、语义识别、标签建议、置信度与证据定位。</p></div><div class="card"><h3>内容治理层</h3><p>标准字典、人工标注、冲突检测、审核发布、质量追踪。</p></div><div class="card"><h3>业务应用层</h3><p>内容检索、专题运营、用户画像、个性化推荐与效果评估。</p></div></div></section>
+<section class="section" id="domains"><h2>02 · 七大业务域</h2><p class="lead">按职责划分业务能力，支持分阶段建设与服务化演进。</p><div class="grid">
+<div class="card"><h3><span class="num">1</span>运动内容资产管理</h3><p>课程/动作资产、元数据、媒体文件、版本和上下架管理。</p></div><div class="card"><h3><span class="num">2</span>运动内容标签中心</h3><p>标签字典、分类、定义、关系、适用范围和变更治理。</p></div><div class="card"><h3><span class="num">3</span>多模态智能内容理解</h3><p>视频、音频、文本解析，生成标签建议和可追溯依据。</p></div><div class="card"><h3><span class="num">4</span>人工打标与智能审核</h3><p>任务分派、人工复核、差异处理、风险审核和发布门禁。</p></div><div class="card"><h3><span class="num">5</span>运动内容知识关联</h3><p>课程与动作、目标、部位、器械及训练计划的关联网络。</p></div><div class="card"><h3><span class="num">6</span>用户画像与智能推荐</h3><p>问卷、偏好、行为反馈、召回、排序和多样性控制。</p></div><div class="card"><h3><span class="num">7</span>运营治理与效果评估</h3><p>内容质量、标签覆盖、审核效率、推荐效果和运营看板。</p></div></div></section>
+<section class="section" id="course"><h2>03 · 课程智能化管理流程</h2><p class="lead">内容上传或更新后触发分析任务，先形成建议，再经审核发布；推荐阶段不实时执行视频分析。</p><div class="flow"><div class="step"><b>① 课程创建</b><small>基础信息、媒体、版权</small></div><div class="arrow">›</div><div class="step"><b>② AI 分析</b><small>解析媒体与生成建议</small></div><div class="arrow">›</div><div class="step"><b>③ 人工复核</b><small>接受、修改或拒绝</small></div><div class="arrow">›</div><div class="step"><b>④ 内容审核</b><small>质量、安全与合规门禁</small></div><div class="arrow">›</div><div class="step"><b>⑤ 发布入库</b><small>索引、关联、可推荐</small></div></div><div class="callout">发布后形成正式标签快照和版本记录；课程内容变更时重新触发分析与审核，保留历史版本和变更依据。</div></section>
+<section class="section" id="tagging"><h2>04 · 人工与多模态 AI 双通道打标</h2><div class="grid"><div class="card"><h3>人工通道</h3><p>标注人员只能从标准标签字典中选择，不允许随意创建正式标签；支持批量标注、复核和操作留痕。</p></div><div class="card"><h3>AI 通道</h3><p>分析视频、音频和文本，输出候选标签、置信度、时间片段或文本依据；不直接写入正式标签。</p></div><div class="card"><h3>统一融合</h3><p>标签映射、去重、冲突检测、置信度排序，形成待审核结果集。</p></div><div class="card"><h3>审核发布</h3><p>人工接受、修改或拒绝 AI 建议；安全与医学禁忌必须由专业人员确认。</p></div></div></section>
+<section class="section" id="taxonomy"><h2>05 · 统一标签体系</h2><p class="lead">课程标签与动作标签分开管理，但共用统一标签字典、编码规范和治理机制。</p><div class="card"><h3>核心标签维度</h3><div><span class="tag">运动类型</span><span class="tag">训练目标</span><span class="tag">锻炼部位</span><span class="tag">难度</span><span class="tag">强度</span><span class="tag">时长</span><span class="tag">器械</span><span class="tag">训练场景</span><span class="tag">适用人群</span><span class="tag">安全禁忌</span></div><p style="margin-top:12px">课程必须配置一个单一主运动类型，可配置多个辅助运动类型。标签应具备定义、适用对象、互斥/层级关系、状态、版本和维护责任人。</p></div><div class="card" style="margin-top:14px"><h3>示例：解压放松瑜伽·全身</h3><p>主类型：瑜伽；辅助类型：拉伸、柔韧、冥想；目标：放松、柔韧；部位：全身、肩颈、背部；难度：初级；时长：十五分钟；器械：瑜伽垫、瑜伽砖、枕；场景：居家、睡前。</p></div></section>
+<section class="section" id="recommend"><h2>06 · 用户画像与个性化推荐</h2><div class="flow"><div class="step"><b>用户输入</b><small>问卷、目标、运动频率、限制条件</small></div><div class="arrow">›</div><div class="step"><b>用户画像</b><small>能力水平、偏好、历史行为</small></div><div class="arrow">›</div><div class="step"><b>候选召回</b><small>目标、类型、内容标签匹配</small></div><div class="arrow">›</div><div class="step"><b>过滤与排序</b><small>安全约束、时长、水平、综合评分</small></div><div class="arrow">›</div><div class="step"><b>反馈优化</b><small>点击、完成、收藏、跳过与评价</small></div></div><p class="lead">推荐基本策略：先执行业务与安全过滤，再进行目标、时长和水平匹配，最后综合相关性、内容质量、新颖性和多样性排序。用户行为反馈用于持续优化画像和排序。</p></section>
+<section class="section" id="roadmap"><h2>07 · 建设路线图</h2><table><thead><tr><th>阶段</th><th>建设重点</th><th>阶段成果</th></tr></thead><tbody><tr><td>第一阶段：课程闭环</td><td>课程资产、标签字典、人工/AI 双通道、审核发布</td><td>课程可规范入库、打标、审核和发布</td></tr><tr><td>第二阶段：推荐闭环</td><td>用户问卷、画像、推荐召回排序、反馈采集</td><td>形成可解释、可评估的课程推荐</td></tr><tr><td>第三阶段：动作资产</td><td>动作库、动作标签、课程-动作知识关联</td><td>课程内容结构化并可复用</td></tr><tr><td>第四阶段：智能深化</td><td>动作识别、训练过程理解、推荐策略优化</td><td>从内容推荐扩展到训练过程智能化</td></tr></tbody></table></section>
+<section class="section" id="decisions"><h2>08 · 关键业务决策与待确认项</h2><div class="card"><p><b>已确定：</b>先课程后动作；课程单一主运动类型；课程与动作标签分开管理、共用字典；人工与 AI 双轨并行；AI 结果必须经过审核；安全/医学风险由专业人员确认。</p><p style="margin-top:10px"><b>后续细化：</b>结合现有后台问卷字段、运动频率、训练目标及用户标签目录，补齐字段映射；明确标签责任人、审核角色、发布 SLA、推荐指标和数据留存规则。</p></div></section>
+</main><footer>运动内容智能化管理与个性化推荐平台 · V1.0 业务架构工作稿</footer>
+</body></html>
